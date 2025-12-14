@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Architecture | ElecCoop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt-lightning"></i>
+            <span>ElecCoop</span>
+        </div>
+        <ul class="nav-links">
+            <li onclick="showSection('home')" class="active">
+                <i class="fa-solid fa-house-signal"></i> Dashboard
+            </li>
+            <li onclick="showSection('pums')">
+                <i class="fa-solid fa-gauge-high"></i> Usage (PUMS)
+            </li>
+            <li onclick="showSection('ors')">
+                <i class="fa-solid fa-triangle-exclamation"></i> Outages (ORS)
+            </li>
+            <li onclick="showSection('bpg')">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Billing (BPG)
+            </li>
+        </ul>
+        <div class="student-info">
+            <p><strong>Monico Andre G. Maglapid</strong></p>
+            <p>Section: BSIS_3C</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <header>
+            <h1>EA Management System</h1>
+            <div class="user-profile">
+                <i class="fa-regular fa-circle-user"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="home" class="section active-section">
+            <div class="card-container">
+                <div class="card">
+                    <h3><i class="fa-regular fa-lightbulb"></i> Vision</h3>
+                    <p>To light up every home and business in our community with reliable, affordable, and sustainable electricity.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-crosshairs"></i> Mission</h3>
+                    <p>We serve our members by providing safe and quality electric services, transparency, and innovation.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-rocket"></i> Strategic Goal</h3>
+                    <p>Provide continuous electricity, reduce outage response times, and simplify billing processes.</p>
+                </div>
+            </div>
+
+            <!-- EA Diagram -->
+            <div class="system-diagram">
+                <h3 style="color: var(--text-secondary); margin-bottom:20px;">System Value Network</h3>
+                <div class="diagram-box">
+                    <div class="node">PUMS<br><span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary)">Usage Data</span></div>
+                    <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="node central">Electric Coop<br><span style="font-size:0.8rem; font-weight:400; color:rgba(227,179,65,0.7)">Central Hub</span></div>
+                    <div class="arrow"><i class="fa-solid fa-arrow-left"></i></div>
+                    <div class="node">ORS<br><span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary)">Outage Logs</span></div>
+                </div>
+                <div>
+                    <div class="arrow" style="margin: 10px 0;"><i class="fa-solid fa-arrow-down"></i></div>
+                    <div class="node" style="display: inline-block;">BPG<br><span style="font-size:0.8rem; font-weight:400; color:var(--text-secondary)">Billing Gateway</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUMS (Usage) -->
+        <section id="pums" class="section">
+            <div class="form-container">
+                <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Meter Data Entry</h3>
+                <form id="pumsForm">
+                    <div class="input-group">
+                        <label>Consumer ID</label>
+                        <input type="text" id="consumerId" placeholder="e.g. 1001-A" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Current Reading (kWh)</label>
+                        <input type="number" id="meterReading" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Observation</label>
+                        <select id="issueFlag">
+                            <option value="Normal">Normal Operation</option>
+                            <option value="Tampered">Tampered Meter</option>
+                            <option value="Defective">Defective Display</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Reading</button>
+                </form>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account ID</th>
+                            <th>Reading</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pumsTableBody">
+                        <!-- JS injects here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ORS (Outage) -->
+        <section id="ors" class="section">
+            <div style="display:flex; gap: 30px; flex-wrap:wrap;">
+                <div class="form-container" style="flex:1;">
+                    <h3 style="margin-bottom: 20px; color: var(--danger-red);">Report Outage</h3>
+                    <form id="orsForm">
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="outageLocation" placeholder="Barangay / Street" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Problem Type</label>
+                            <select id="outageType">
+                                <option value="Total Blackout">Total Blackout</option>
+                                <option value="Low Voltage">Low Voltage / Fluctuating</option>
+                                <option value="Sparking Line">Sparking Line / Fire</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-danger">Generate Ticket</button>
+                    </form>
+                </div>
+
+                <div class="card" style="flex:1;">
+                    <h3>Live Outage Monitor</h3>
+                    <ul id="outageList" style="list-style: none; margin-top: 20px;">
+                        <!-- JS injects here -->
+                        <li class="outage-item" style="padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+                            <div style="display:flex; justify-content:space-between;">
+                                <span><strong style="color:var(--text-secondary)">#TICKET-99</strong><br>San Isidro - Sparking Line</span>
+                                <span class="status-badge pending">DISPATCHED</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- BPG (Billing) -->
+        <section id="bpg" class="section">
+            <div class="billing-grid">
+                <div class="bill-card">
+                    <div class="bill-header">
+                        <span>INV-2023-001</span>
+                        <span class="status-badge unpaid" id="billStatus1">UNPAID</span>
+                    </div>
+                    <div style="margin-bottom:10px">
+                        <h4 style="color:var(--text-primary); margin-bottom:5px;">Juan Dela Cruz</h4>
+                        <span style="font-size:0.85rem; color:var(--text-secondary)">ID: 1024 • Nov 1-30</span>
+                    </div>
+                    <div class="amount">1,440.00</div>
+                    <button class="btn-success" style="width:100%" onclick="payBill('billStatus1')">Process Payment</button>
+                </div>
+
+                <div class="bill-card">
+                    <div class="bill-header">
+                        <span>INV-2023-002</span>
+                        <span class="status-badge unpaid" id="billStatus2">UNPAID</span>
+                    </div>
+                    <div style="margin-bottom:10px">
+                        <h4 style="color:var(--text-primary); margin-bottom:5px;">Maria Clara</h4>
+                        <span style="font-size:0.85rem; color:var(--text-secondary)">ID: 1025 • Nov 1-30</span>
+                    </div>
+                    <div class="amount">2,400.00</div>
+                    <button class="btn-success" style="width:100%" onclick="payBill('billStatus2')">Process Payment</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
